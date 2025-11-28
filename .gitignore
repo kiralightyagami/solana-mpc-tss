@@ -1,6 +1,11 @@
 node_modules
 dist
 build
+.turbo
+.DS_Store
+pkg/*.ts
+pkg/.gitignore
+.vscode
 .env
 .env.local
 .env.development.local

@@ -1,6 +1,6 @@
 {
   "name": "solana-mpc-tss-lib",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "A comprehensive TypeScript library for Solana Multi-Party Computation (MPC) and Threshold Signature Schemes (TSS) - Compatible with ZenGo-X/solana-tss",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -11,10 +11,16 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
-    }
+    },
+    "./pkg/*": "./pkg/*"
   },
   "files": [
     "dist",
+    "pkg",
+    "pkg/ed25519_tss_wasm.js",
+    "pkg/ed25519_tss_wasm_bg.wasm",
+    "pkg/ed25519_tss_wasm.d.ts",
+    "pkg/ed25519_tss_wasm_bg.wasm.d.ts",
     "README.md",
     "CHANGELOG.md"
   ],
@@ -26,8 +32,9 @@
     "test:usage": "node examples/simple-test.cjs",
     "typecheck": "tsc --noEmit",
     "example": "npx tsx examples/tss-example.ts",
-    "prepublishOnly": "npm run build && npm test",
-    "clean": "rm -rf dist"
+    "prepublishOnly": "npm run wasm:build && npm run build && npm test",
+    "clean": "rm -rf dist",
+    "wasm:build": "wasm-pack build ed25519_tss_wasm --release --target bundler --out-dir ../pkg --out-name ed25519_tss_wasm"
   },
   "keywords": [
     "solana",
